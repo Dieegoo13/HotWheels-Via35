@@ -1,0 +1,45 @@
+<!-- HEADER PADRÃO (Home + Carros) -->
+
+<header class="header-hotwheels">
+        <!-- Logo -->
+        <div class="logo-container">
+            <a href="/"><img src="/img/logoVia35.png" alt="Hot Wheels" onerror="this.style.display='none'"></a>
+        </div>
+
+        <!-- Campo de Busca -->
+
+        <!-- Navegação -->
+        <nav class="nav-menu">
+            <a href="/"
+            <?= ($_SERVER['REQUEST_URI'] === '/' || $_SERVER['REQUEST_URI'] === '/public') ? 'class="active"' : '' ?>>
+            Home
+            </a>
+
+            <a href="/carros"
+            <?= (strpos($_SERVER['REQUEST_URI'], '/carros') !== false) ? 'class="active"' : '' ?>>
+            Carros
+            </a>
+
+            <a href="/equipes"
+            <?= (strpos($_SERVER['REQUEST_URI'], '/equipes') !== false) ? 'class="active"' : '' ?>>
+            Equipes
+            </a>
+        </nav>
+
+
+
+        <div class="busca-container">
+            <input type="text" class="busca-input" id="buscaEquipe" placeholder="Buscar equipe..."
+                autocomplete="off">
+            <span class="busca-icon"><img src="/img/search.svg" alt="" width="40px"></span>
+
+            <!-- Resultados da busca -->
+            <div class="busca-resultados" id="resultadosBusca"></div>
+        </div>
+</header>
+
+<!-- Passa dados das equipes pro JavaScript -->
+<script>
+    // Disponibiliza dados das equipes globalmente para search.js usar
+    window.equipesData = <?= json_encode($equipes ?? []) ?>;
+</script>

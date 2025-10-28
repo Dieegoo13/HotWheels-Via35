@@ -1,0 +1,49 @@
+<!-- PILOTOS E CARROS DA EQUIPE -->
+
+<?php if (!empty($pilotos)): ?>
+    <?php foreach ($pilotos as $piloto): ?>
+        <section class="infos">
+            
+            <!-- Carro do Piloto -->
+            <div class="carro">
+                <p><strong>Carro:</strong> <?= $piloto['carro_nome'] ?? 'Não definido' ?></p>
+                <?php if (!empty($piloto['carro_imagem'])): ?>
+                    <img 
+                        src="/img/<?= $piloto['carro_imagem'] ?>" 
+                        alt="<?= $piloto['carro_nome'] ?? 'Carro' ?>"
+                        onerror="this.onerror=null; this.style.display='none';"
+                    >
+                <?php else: ?>
+                    <div class="placeholder-img">🏎️</div>
+                <?php endif; ?>
+            </div>
+
+            <!-- Piloto -->
+            <div class="piloto">
+                <p><strong>Piloto:</strong> <?= $piloto['nome'] ?></p>
+                <?php if (!empty($piloto['foto'])): ?>
+                    <img 
+                        src="/img/<?= $piloto['foto'] ?>" 
+                        alt="<?= $piloto['nome'] ?>"
+                        onerror="this.onerror=null; this.style.display='none';"
+                    >
+                <?php else: ?>
+                    <div class="placeholder-img">👤</div>
+                <?php endif; ?>
+            </div>
+
+            <!-- Descrição -->
+            <div class="descricao">
+                <h5>Descrição</h5>
+                <p><?= $piloto['descricao'] ?? 'Sem descrição disponível.' ?></p>
+            </div>
+
+        </section>
+    <?php endforeach; ?>
+<?php else: ?>
+    <section class="infos">
+        <p style="text-align: center; width: 100%; color: #666;">
+            Nenhum piloto cadastrado para esta equipe.
+        </p>
+    </section>
+<?php endif; ?>

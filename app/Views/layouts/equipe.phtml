@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="<?= $equipe['nome'] ?? 'Equipe' ?> - Hot Wheels Via 35 Corrida Mundial">
+    <title><?= $equipe['nome'] ?? 'Equipe' ?> - Hot Wheels Via 35</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="/css/global.css">
+
+    <!-- CSS Componentes -->
+    <link rel="stylesheet" href="/css/footer.css">
+
+    <!-- CSS Específico das Equipes -->
+    <link rel="stylesheet" href="/css/equipes.css">
+
+    <!-- Cor dinâmica da equipe -->
+    <style>
+        :root {
+            --cor-equipe: <?= $equipe['cor_principal'] ?? '#0077ff' ?>;
+        }
+        
+        /* Cores específicas por equipe */
+        <?php if (isset($equipe['slug'])): ?>
+            <?php if ($equipe['slug'] === 'wave-rippers'): ?>
+                body { --cor-texto: #ffffff; --cor-texto-escuro: #003d80; }
+            <?php elseif ($equipe['slug'] === 'scorchers'): ?>
+                body { --cor-texto: #ff0000; --cor-texto-escuro: #8b0000; }
+            <?php elseif ($equipe['slug'] === 'street-breed'): ?>
+                body { --cor-texto: #ffffff; --cor-texto-escuro: #cc5200; }
+            <?php elseif ($equipe['slug'] === 'roadbeasts'): ?>
+                body { --cor-texto: #ffff00; --cor-texto-escuro: #cc0000; }
+            <?php elseif ($equipe['slug'] === 'dune-ratz'): ?>
+                body { --cor-texto: #000000; --cor-texto-escuro: #806600; }
+            <?php else: ?>
+                body { --cor-texto: #ffffff; --cor-texto-escuro: #333333; }
+            <?php endif; ?>
+        <?php endif; ?>
+    </style>
+</head>
+<body class="layout-equipe">
+
+    <!-- Header da Equipe -->
+    <header class="header-equipe">
+        <div class="logo-hotwheels">
+            <a href="/">
+                <img src="/img/logoVia35.png" alt="Hot Wheels Logo">
+            </a>
+        </div>
+
+        <div class="title">
+            <h1><?= strtoupper($equipe['nome'] ?? 'EQUIPE') ?></h1>
+        </div>
+
+        <div class="logo-equipe">
+            <?php if (!empty($equipe['logo'])): ?>
+                <img src="/img/<?= $equipe['logo'] ?>" alt="Logo <?= $equipe['nome'] ?>" >
+            <?php endif; ?>
+        </div>
+
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-equipe">
+        <?= $content ?>
+    </main>
+
+    <!-- Footer -->
+    <footer 
+        class="footer-global" 
+        style="
+            background: <?= $equipe['cor_principal']; ?>;
+            color: #fff;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+            font-family: 'Nunito', sans-serif;
+        "
+    >
+        <div class="footer-equipes" style="margin-bottom: 10px;">
+            <a href='/equipes/wave-rippers' style='color: #fff; text-decoration: none; margin: 0 10px; transition: 0.3s;'>Wave Rippers</a>
+            <a href='/equipes/street-breed' style='color: #fff; text-decoration: none; margin: 0 10px; transition: 0.3s;'>Street Breed</a>
+            <a href='/equipes/roadbeasts' style='color: #fff; text-decoration: none; margin: 0 10px; transition: 0.3s;'>Roadbeasts</a>
+            <a href='/equipes/dune-ratz' style='color: #fff; text-decoration: none; margin: 0 10px; transition: 0.3s;'>Dune Ratz</a>
+            <a href='/equipes/scorchers' style='color: #fff; text-decoration: none; margin: 0 10px; transition: 0.3s;'>Scorchers</a>
+        </div>
+
+        <div  style="font-size: 0.9rem; opacity: 0.9;">
+            <p>&copy; 2025 Hot Wheels - Via 35 Corrida Mundial | Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+
+
+</body>
+</html>

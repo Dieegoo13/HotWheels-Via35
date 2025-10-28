@@ -1,0 +1,58 @@
+
+<!-- LOGOS DAS EQUIPES -->
+<!-- <div class="link-logos">
+    <?php foreach ($equipes ?? [] as $equipe): ?>
+        <a href="/equipes/<?= $equipe['slug'] ?>" title="<?= $equipe['nome'] ?>">
+            <img 
+                src="/img/<?= $equipe['logo'] ?>" 
+                alt="Logo <?= $equipe['nome'] ?>"
+                onerror="this.parentElement.style.display='none'"
+            >
+        </a>
+    <?php endforeach; ?>
+
+</div> -->
+
+<div class="link-logos">
+    <a href="/equipes/scorchers"><img src="/img/scorchers.png" alt="Scorchers"></a>
+    <a href="/equipes/dune-ratz"><img src="/img/dune-ratz.png" alt="Dune Ratz"></a>
+    <a href="/equipes/roadbeasts"><img src="/img/roadbeasts.png" alt="Roadbeasts"></a>
+    <a href="/equipes/street-breed"><img src="/img/street-breed.png" alt="Street Breed"></a>
+    <a href="/equipes/wave-rippers"><img src="/img/wave-rippers.png" alt="Wave Rippers"></a>
+</div>
+
+<!-- CONTAINER PRINCIPAL COM CARROSSEL -->
+<section class="container-main">
+    
+    <!-- Seta Esquerda -->
+    <button class="carrossel-seta esquerda" aria-label="Slide anterior">❮</button>
+    
+    <!-- Carrossel -->
+    <div class="carrossel">
+        <div class="carrossel-track">
+            
+            <!-- Slide 1 -->
+            <div class="carrossel-slide">
+                <img 
+                    src="/img/banner5.jpg" 
+                    alt="Hot Wheels Via 35 - Corrida Épica"
+
+                >
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carrossel-slide">
+                <img 
+                    src="/img/banner4.jpg" 
+                    alt="Hot Wheels - Equipes Competindo"
+
+                >
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Seta Direita -->
+    <button class="carrossel-seta direita" aria-label="Próximo slide">❯</button>
+    
+</section>

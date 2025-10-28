@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hot Wheels - Via 35 Corrida Mundial. Descubra as equipes, carros e pilotos da maior corrida de todos os tempos!">
+    <title><?= $pageTitle ?? 'Hot Wheels - Via 35 Corrida Mundial' ?></title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="/css/global.css">
+    
+    <!-- CSS Componentes -->
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    
+    <!-- CSS Específico da Página (opcional) -->
+    <?php if (isset($pageCSS)): ?>
+        <link rel="stylesheet" href="/css/<?= $pageCSS ?>.css">
+    <?php endif; ?>
+</head>
+<body class="layout-default">
+
+    <!-- Header -->
+    <?php include __DIR__ . '/../partials/header-default.phtml'; ?>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <?= $content ?>
+    </main>
+
+    <!-- Footer -->
+    <?php include __DIR__ . '/../partials/footer.phtml'; ?>
+
+    <!-- JavaScript -->
+    <script src="/js/search.js"></script>
+    
+    <!-- JS Específico da Página (opcional) -->
+
+    <script src="/js/carrosel.js"></script>
+</body>
+</html>

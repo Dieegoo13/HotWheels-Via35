@@ -1,0 +1,63 @@
+        /* FOOTER */
+        footer {
+            background: #D52926;
+            color: white;
+            padding: 30px 40px;
+            margin-top: 50px;
+        }
+
+        .footer-equipes {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-equipes a {
+            color: #FFAC37;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .footer-equipes a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .footer-info {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 15px;
+            font-weight: 700;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #FFAC37;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .header-hotwheels {
+                padding: 15px 20px;
+            }
+
+            .logo-container h1 {
+                font-size: 18px;
+            }
+
+            .nav-menu {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-menu a {
+                font-size: 16px;
+                padding: 8px 15px;
+            }
+
+            main {
+                padding: 20px;
+            }
+        }
